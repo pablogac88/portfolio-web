@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo García-Alcaide — Mobile Lead</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:           #F7F4EF;
+    --bg-elevated:  #F0EDE6;
+    --bg-card:      #EDE9E2;
+    --border:       rgba(0,0,0,0.08);
+    --border-hover: rgba(0,0,0,0.14);
+    --text:         #1C1A17;
+    --text-mid:     #5C5751;
+    --text-soft:    #A8A49C;
+    --accent:       #6B8FB5;
+    --accent-soft:  rgba(107,143,181,0.10);
+    --accent-border:rgba(107,143,181,0.22);
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    height: 60px;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247,244,239,0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav__name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.2px;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav__links a {
+    font-size: 13px;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+
+  .nav__links a:hover { color: var(--text-mid); }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero__glow {
+    position: absolute;
+    top: -200px;
+    right: -150px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(ellipse, rgba(107,143,181,0.10) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero__glow-2 {
+    position: absolute;
+    bottom: -100px;
+    left: -200px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(180,160,200,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero__eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hero__eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+
+  .hero__name {
+    font-size: clamp(56px, 9vw, 112px);
+    font-weight: 700;
+    letter-spacing: -4px;
+    line-height: 0.92;
+    color: var(--text);
+    margin-bottom: 36px;
+  }
+
+  .hero__name .dim { color: var(--text-soft); }
+
+  .hero__role {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+
+  .hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 56px;
+  }
+
+  .hero__pill {
+    font-size: 12px;
+    color: var(--text-mid);
+    padding: 7px 15px;
+    border: 1px solid rgba(0,0,0,0.18);
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: rgba(0,0,0,0.04);
+  }
+
+  .hero__pill:hover {
+    color: var(--text);
+    border-color: rgba(0,0,0,0.28);
+    background: rgba(0,0,0,0.07);
+  }
+
+  .hero__scroll {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    animation: pulse-down 2.5s ease-in-out infinite;
+  }
+
+  .hero__scroll-line {
+    width: 36px;
+    height: 1px;
+    background: var(--text-soft);
+  }
+
+  @keyframes pulse-down {
+    0%, 100% { opacity: 0.4; transform: translateY(0); }
+    50% { opacity: 0.7; transform: translateY(4px); }
+  }
+
+  /* ── Section shell ── */
+  .section {
+    padding: 96px 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section__inner {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0 80px;
+    max-width: 1080px;
+  }
+
+  .section__label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    padding-top: 5px;
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+  }
+
+  /* ── Perfil ── */
+  .perfil__text {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.85;
+    max-width: 660px;
+  }
+
+  .perfil__text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── Especialización ── */
+  .spec__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .spec__tag {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    padding: 8px 16px;
+    transition: all 0.2s;
+  }
+
+  .spec__tag:hover {
+    background: rgba(200,168,122,0.16);
+  }
+
+  /* ── Timeline ── */
+  .timeline { display: flex; flex-direction: column; }
+
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0 48px;
+    padding-bottom: 52px;
+    position: relative;
+  }
+
+  .timeline__item:last-child { padding-bottom: 0; }
+
+  .timeline__line {
+    position: absolute;
+    left: 140px;
+    top: 11px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--border), transparent);
+  }
+
+  .timeline__item:last-child .timeline__line { display: none; }
+
+  .timeline__dot {
+    position: absolute;
+    left: 134px;
+    top: 5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--text-soft);
+    transition: border-color 0.25s;
+  }
+
+  .timeline__item:hover .timeline__dot {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .timeline__meta { padding-top: 2px; }
+
+  .timeline__period {
+    font-size: 11px;
+    color: var(--text-soft);
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .timeline__company {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .timeline__content { padding-left: 28px; }
+
+  .timeline__role {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.2px;
+  }
+
+  .timeline__bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline__bullets li {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .timeline__bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 5px;
+    height: 1px;
+    background: var(--text-soft);
+  }
+
+  /* ── Stack ── */
+  .stack__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .stack__card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: all 0.22s;
+    cursor: default;
+  }
+
+  .stack__card:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-elevated);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .stack__card-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+  }
+
+  .stack__card-value {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  /* ── Valor ── */
+  .valor__block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 660px;
+  }
+
+  .valor__p {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  .valor__p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── Fortalezas ── */
+  .strengths__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .strength__item {
+    padding: 15px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text-mid);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .strength__item:hover {
+    color: var(--text);
+    border-color: var(--border-hover);
+  }
+
+  /* ── Educación ── */
+  .edu__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .edu__school {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+
+  .edu__degree {
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+
+  .edu__period {
+    font-size: 12px;
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer__left {
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  .footer__right {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  .footer__right a {
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+
+  .footer__right a:hover { color: var(--text-mid); }
+
+  /* ── Fade in ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 820px) {
+    nav { padding: 0 24px; }
+    .nav__links { display: none; }
+    .hero { padding: 0 24px 56px; }
+    .hero__name { letter-spacing: -2px; }
+    .section { padding: 64px 24px; }
+    .section__inner { grid-template-columns: 1fr; gap: 28px; }
+    .section__label { position: static; }
+    .timeline__item { grid-template-columns: 1fr; padding-left: 24px; }
+    .timeline__line, .timeline__dot { display: none; }
+    .timeline__content { padding-left: 0; margin-top: 8px; }
+    .stack__grid { grid-template-columns: repeat(2, 1fr); }
+    .strengths__grid { grid-template-columns: repeat(2, 1fr); }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav__name">Pablo García-Alcaide</span>
+  <ul class="nav__links">
+    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero__glow"></div>
+  <div class="hero__glow-2"></div>
+
+  <p class="hero__eyebrow">Mobile Lead · Madrid</p>
+
+  <h1 class="hero__name">
+    Pablo<br>
+    <span class="dim">García-</span>Alcaide
+  </h1>
+
+  <p class="hero__role">
+    iOS, Android, Arquitectura y Producto.<br>
+    Más de 10 años construyendo apps que funcionan en producción.
+  </p>
+
+  <div class="hero__pills">
+    <span class="hero__pill">Madrid, España</span>
+    <span class="hero__pill">686 098 506</span>
+    <a class="hero__pill" href="mailto:pablogac1988@gmail.com">pablogac1988@gmail.com</a>
+    <a class="hero__pill" href="https://linkedin.com/in/pablogarcia-alcaide-ios-android" target="_blank">LinkedIn ↗</a>
+  </div>
+
+  <div class="hero__scroll">
+    <div class="hero__scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- PERFIL -->
+<section class="section" id="perfil">
+  <div class="section__inner fade-in">
+    <div class="section__label">Perfil</div>
+    <p class="perfil__text">
+      Mobile Lead especializado en <strong>iOS (Swift 6.3, SwiftUI)</strong> con sólida experiencia en <strong>Android a nivel producción (Kotlin)</strong>. He liderado plataformas transaccionales B2B y B2C con alta carga operativa — pagos, sincronización de inventario en tiempo real e integraciones con terceros.<br><br>
+      Participo en todo el ciclo de vida del producto: discovery, definición técnica, desarrollo y evolución. Aplico la arquitectura que mejor encaja con el proyecto — MVVM, VIPER o MVC — sin dogmatismo. Dominio profundo de <strong>Swift 6 y concurrencia estricta</strong>: async/await, actors, Sendable y MainActor.
+    </p>
+  </div>
+</section>
+
+<!-- ESPECIALIZACIÓN -->
+<section class="section" id="especializacion">
+  <div class="section__inner fade-in">
+    <div class="section__label">Especialización</div>
+    <div class="spec__list">
+      <span class="spec__tag">Plataformas transaccionales y pagos móviles</span>
+      <span class="spec__tag">Retail y sincronización de inventario</span>
+      <span class="spec__tag">Distribución enterprise y MDM</span>
+      <span class="spec__tag">Arquitectura mobile escalable</span>
+      <span class="spec__tag">Producto mobile B2B / B2C</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section class="section" id="experiencia">
+  <div class="section__inner fade-in">
+    <div class="section__label">Experiencia</div>
+    <div class="timeline">
+
+      <div class="timeline__item">
+        <div class="timeline__line"></div>
+        <div class="timeline__dot"></div>
+        <div class="timeline__meta">
+          <div class="timeline__period">dic 2022 –<br>actualidad</div>
+          <div class="timeline__company">JogoTech</div>
+        </div>
+        <div class="timeline__content">
+          <div class="timeline__role">Mobile Lead · Madrid</div>
+          <ul class="timeline__bullets">
+            <li>Liderazgo técnico del área mobile, cubriendo iOS y supervisión técnica del ecosistema Android.</li>
+            <li>Diseño y evolución de arquitecturas escalables y mantenibles para producto mobile.</li>
+            <li>Integración de pagos con Adyen (PCI Level 1) y despliegue de Tap to Pay on iPhone.</li>
+            <li>Módulo de stock e inventario con sincronización en tiempo real vía WebSockets — actualizando solo los datos que cambian para minimizar carga en backend.</li>
+            <li>Clientes con volúmenes de stock muy altos en entornos de retail y moda.</li>
+            <li>Distribución enterprise con Apple Business Manager e Intune.</li>
+            <li>CI/CD con Fastlane y Azure DevOps. Testing automatizado con Swift Testing.</li>
+            <li>Coordinación con negocio, cliente, proveedores externos y mentoring de equipo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__line"></div>
+        <div class="timeline__dot"></div>
+        <div class="timeline__meta">
+          <div class="timeline__period">may 2019 –<br>dic 2022</div>
+          <div class="timeline__company">Pecunpay</div>
+        </div>
+        <div class="timeline__content">
+          <div class="timeline__role">Mobile Lead · Madrid</div>
+          <ul class="timeline__bullets">
+            <li>Liderazgo del equipo mobile en productos B2B y B2C de alta transaccionalidad. Pecunpay opera con licencia del Banco de España.</li>
+            <li>Desarrollo desde cero de SDKs de autenticación SCA/3DS — contraseña, OTP por SMS/push y biometría — para productos propios y clientes fintech con app propia.</li>
+            <li>Diseño de APIs robustas y herramientas para acelerar integraciones con terceros.</li>
+            <li>Desarrollo de apps iOS (Swift) y Android (Kotlin), code reviews y mentoring técnico.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__line"></div>
+        <div class="timeline__dot"></div>
+        <div class="timeline__meta">
+          <div class="timeline__period">2017 – 2019</div>
+          <div class="timeline__company">Schaman</div>
+        </div>
+        <div class="timeline__content">
+          <div class="timeline__role">Mobile Platform Engineer</div>
+          <ul class="timeline__bullets">
+            <li>Desarrollo mobile con foco principal en iOS.</li>
+            <li>Arquitectura, mantenimiento y evolución de aplicaciones móviles.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__line"></div>
+        <div class="timeline__dot"></div>
+        <div class="timeline__meta">
+          <div class="timeline__period">2015 – 2017</div>
+          <div class="timeline__company">Apps4up</div>
+        </div>
+        <div class="timeline__content">
+          <div class="timeline__role">Senior Mobile Engineer</div>
+          <ul class="timeline__bullets">
+            <li>Desarrollo de aplicaciones iOS y Android para entornos B2B y B2C.</li>
+            <li>Participación en definición funcional y de producto.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__line"></div>
+        <div class="timeline__dot"></div>
+        <div class="timeline__meta">
+          <div class="timeline__period">2013 – 2015</div>
+          <div class="timeline__company">Apps4up</div>
+        </div>
+        <div class="timeline__content">
+          <div class="timeline__role">Mobile Engineer</div>
+          <ul class="timeline__bullets">
+            <li>Desarrollo de aplicaciones móviles y participación en proyectos de digitalización.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__dot"></div>
+        <div class="timeline__meta">
+          <div class="timeline__period">2013</div>
+          <div class="timeline__company">eNubes</div>
+        </div>
+        <div class="timeline__content">
+          <div class="timeline__role">iOS Developer</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section" id="stack">
+  <div class="section__inner fade-in">
+    <div class="section__label">Stack técnico</div>
+    <div class="stack__grid">
+      <div class="stack__card">
+        <div class="stack__card-label">iOS</div>
+        <div class="stack__card-value">Swift 6.3, SwiftUI, UIKit, Swift Testing, SPM</div>
+      </div>
+      <div class="stack__card">
+        <div class="stack__card-label">Android</div>
+        <div class="stack__card-value">Kotlin, experiencia a nivel producción</div>
+      </div>
+      <div class="stack__card">
+        <div class="stack__card-label">Arquitectura</div>
+        <div class="stack__card-value">MVVM, VIPER, Clean Architecture, SOLID</div>
+      </div>
+      <div class="stack__card">
+        <div class="stack__card-label">Pagos</div>
+        <div class="stack__card-value">Adyen (PCI Level 1), Tap to Pay, SCA/3DS, tokenización, KYC</div>
+      </div>
+      <div class="stack__card">
+        <div class="stack__card-label">CI/CD</div>
+        <div class="stack__card-value">Fastlane, Azure DevOps</div>
+      </div>
+      <div class="stack__card">
+        <div class="stack__card-label">Enterprise</div>
+        <div class="stack__card-value">Apple Business Manager, Intune, distribución MDM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APORTACIÓN -->
+<section class="section" id="valor">
+  <div class="section__inner fade-in">
+    <div class="section__label">Aportación de valor</div>
+    <div class="valor__block">
+      <p class="valor__p">
+        Combino liderazgo técnico con capacidad hands-on para destrabar equipos y tomar decisiones de arquitectura. No aplico una arquitectura porque "es la correcta" — <strong>la elijo en función del proyecto, el equipo y el horizonte temporal.</strong>
+      </p>
+      <p class="valor__p">
+        Experiencia demostrada en pagos (Adyen, SDKs con SCA/3DS), sincronización de inventario en tiempo real, distribución enterprise e integraciones con terceros. Acostumbrado a entornos B2B con alta carga operativa donde la robustez no es opcional.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FORTALEZAS -->
+<section class="section" id="fortalezas">
+  <div class="section__inner fade-in">
+    <div class="section__label">Fortalezas</div>
+    <div class="strengths__grid">
+      <div class="strength__item">Liderazgo técnico</div>
+      <div class="strength__item">Desarrollo de producto</div>
+      <div class="strength__item">Arquitectura escalable</div>
+      <div class="strength__item">Comunicación con cliente</div>
+      <div class="strength__item">Resolución de problemas complejos</div>
+      <div class="strength__item">Mentoring de equipos</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCACIÓN -->
+<section class="section" id="educacion">
+  <div class="section__inner fade-in">
+    <div class="section__label">Educación</div>
+    <div class="edu__row">
+      <div>
+        <div class="edu__school">Universidad Francisco de Vitoria</div>
+        <div class="edu__degree">Desarrollo de Aplicaciones Multiplataforma</div>
+      </div>
+      <div class="edu__period">2011 – 2013</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <span class="footer__left">Pablo García-Alcaide · Mobile Lead</span>
+  <div class="footer__right">
+    <span>686 098 506</span>
+    <a href="mailto:pablogac1988@gmail.com">pablogac1988@gmail.com</a>
+    <a href="https://linkedin.com/in/pablogarcia-alcaide-ios-android" target="_blank">LinkedIn ↗</a>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
